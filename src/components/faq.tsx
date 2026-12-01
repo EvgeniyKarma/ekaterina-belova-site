@@ -31,7 +31,7 @@ export function Faq() {
               return (
                 <div className={`faq-item${expanded ? " is-open" : ""}`} key={question}>
                   <h3><button type="button" className="faq-question" id={`faq-question-${index}`} aria-expanded={expanded} aria-controls={`faq-answer-${index}`} onClick={() => setOpen(expanded ? null : index)}>
-                    <span>{question}</span><span className="faq-icon" aria-hidden="true"><span>+</span></span>
+                    <span>{question}</span><span className="faq-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg></span>
                   </button></h3>
                   <div className="faq-answer" id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} inert={!expanded}>
                     <div className="faq-answer-inner"><p>{answer}</p></div>

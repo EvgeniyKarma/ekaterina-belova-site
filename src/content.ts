@@ -8,8 +8,8 @@ export const profile = {
 };
 export const navigation = [
   ["С чем работаю", "requests"],
+  ["Мой подход", "ocean"],
   ["Обо мне", "about"],
-  ["Мой подход", "approach"],
   ["Стоимость", "pricing"],
   ["Контакты", "contacts"],
 ];

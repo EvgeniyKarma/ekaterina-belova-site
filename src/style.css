@@ -24,7 +24,9 @@
 }
 html {
   scrollbar-width: none;
+  scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html::-webkit-scrollbar {
   display: none;
   width: 0;
@@ -133,6 +135,7 @@ blockquote {
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+.nav-label { text-decoration: none; }
 .header-book {
   display: flex;
   align-items: center;

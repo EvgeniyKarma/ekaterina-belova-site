@@ -16,7 +16,7 @@ export function Header({
   const panel = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!menu) return;
-    panel.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    panel.current?.querySelector<HTMLElement>("a, button")?.focus();
     const outside = (e: PointerEvent) => {
       if (!header.current?.contains(e.target as Node)) setMenu(false);
     };
@@ -60,9 +60,9 @@ export function Header({
       </a>
       <nav className="desktop-nav" aria-label="Основная навигация">
         {navigation.map(([label, id]) => (
-          <span className="nav-label" key={id} aria-disabled="true">
+          <a className="nav-label" href={`#${id}`} key={id} onClick={id === "contacts" ? (event) => { event.preventDefault(); book(); } : undefined}>
             {label}
-          </span>
+          </a>
         ))}
         <button className="header-book" onClick={book}>
           <span className="control-label">Записаться</span>
@@ -93,9 +93,9 @@ export function Header({
           aria-label="Мобильная навигация"
         >
           {navigation.map(([label, id]) => (
-            <span className="nav-label" key={id} aria-disabled="true">
+            <a className="nav-label" href={`#${id}`} key={id} onClick={(event) => { if (id === "contacts") { event.preventDefault(); book(); } else setMenu(false); }}>
               {label}
-            </span>
+            </a>
           ))}
           <button className="header-book" onClick={book}>
             Записаться

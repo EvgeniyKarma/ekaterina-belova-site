@@ -1,0 +1,29 @@
+.animated-heading__line {
+  display: block;
+}
+.animated-heading__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.animated-heading__letter {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .animated-heading__letter {
+    transform: translateY(115%);
+  }
+  .animated-heading.is-revealed .animated-heading__letter {
+    animation: heading-letter-rise 900ms var(--ease-reveal) both;
+    animation-delay: calc(180ms + var(--letter-index) * 25ms);
+  }
+}
+@keyframes heading-letter-rise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}

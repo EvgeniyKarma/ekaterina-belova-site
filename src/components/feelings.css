@@ -1,0 +1,249 @@
+.feelings {
+  padding: calc(160 * var(--u)) calc(40 * var(--u));
+  color: var(--blue);
+  background: var(--soft-white);
+}
+.feelings-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(36 * var(--u));
+  max-width: calc(1024 * var(--u));
+  margin-inline: auto;
+  text-align: center;
+}
+.feelings-heading h2 {
+  width: calc(780 * var(--u));
+  max-width: 100%;
+  font-family: "Cormorant Garamond", serif;
+  font-size: calc(64 * var(--u));
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.feelings-heading h2 > span {
+  display: block;
+}
+.feelings-title-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.feelings-title-letter {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .feelings-title-letter {
+    transform: translateY(115%);
+  }
+  .feelings-heading.is-revealed .feelings-title-letter {
+    animation: feelings-letter-rise 900ms var(--ease-reveal) both;
+    animation-delay: calc(180ms + var(--letter-index) * 25ms);
+  }
+}
+@keyframes feelings-letter-rise {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.feelings-heading > p {
+  width: calc(548 * var(--u));
+  max-width: 100%;
+  color: rgb(4 57 95 / 80%);
+  font-size: calc(16 * var(--u));
+  line-height: 1.3;
+}
+.feelings-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: calc(360 * var(--u));
+  gap: calc(8 * var(--u));
+  margin-top: calc(80 * var(--u));
+}
+.feelings-list {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.feelings-list:focus-visible .feeling-card {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+}
+.feeling-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: calc(24 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: #fff;
+}
+.feeling-card h3 {
+  margin: 0;
+  font-size: calc(32 * var(--u));
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+.feeling-card > p {
+  color: rgb(4 57 95 / 80%);
+  font-size: calc(16 * var(--u));
+  line-height: 1.3;
+}
+.feeling-card-1 {
+  grid-area: 1 / 1;
+}
+.feeling-card-2 {
+  grid-area: 1 / 3;
+}
+.feeling-card-3 {
+  grid-area: 1 / 4;
+}
+.feeling-card-4 {
+  grid-area: 1 / 5;
+}
+.feeling-card-5 {
+  grid-area: 2 / 2;
+}
+.feeling-card-6 {
+  grid-area: 2 / 3;
+}
+.feelings-contact {
+  grid-area: 2 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(48 * var(--u));
+  padding-inline: calc(24 * var(--u));
+  border-radius: calc(8 * var(--u));
+  background: var(--blue);
+  color: #fff;
+}
+.feelings-contact > p {
+  width: 100%;
+  font-size: calc(24 * var(--u));
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+.feelings .feelings-contact-button {
+  padding-inline: calc(24 * var(--u));
+}
+.feelings-contact-button:focus-visible {
+  outline-color: #fff;
+}
+
+@media (max-width: 1199px) {
+  .feelings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .feeling-card-1 {
+    grid-area: 1 / 1;
+  }
+  .feeling-card-2 {
+    grid-area: 1 / 2;
+  }
+  .feeling-card-3 {
+    grid-area: 2 / 2;
+  }
+  .feeling-card-4 {
+    grid-area: 2 / 3;
+  }
+  .feeling-card-5 {
+    grid-area: 3 / 1;
+  }
+  .feeling-card-6 {
+    grid-area: 3 / 3;
+  }
+  .feelings-contact {
+    grid-area: 3 / 2;
+  }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  .feelings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .feeling-card {
+    grid-area: auto;
+  }
+  .feelings-contact {
+    grid-area: auto / 1 / auto / -1;
+    padding-block: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .feelings {
+    padding: 100px 20px 102px;
+  }
+  .feelings-heading {
+    gap: 24px;
+    max-width: 400px;
+    padding-inline: 40px;
+  }
+  .feelings-heading h2 {
+    width: 100%;
+    font-size: 30px;
+  }
+  .feelings-heading > p {
+    width: 274px;
+    font-size: 15px;
+  }
+  .feelings-grid {
+    display: block;
+    margin-top: 36px;
+  }
+  .feelings-list {
+    display: flex;
+    gap: 8px;
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .feelings-list::-webkit-scrollbar {
+    display: none;
+  }
+  .feelings-list:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+  }
+  .feeling-card {
+    flex: 0 0 min(362px, calc(100vw - 60px));
+    height: 360px;
+    padding: 24px;
+    border-radius: 8px;
+    scroll-snap-align: start;
+  }
+  .feeling-card h3 {
+    font-size: 24px;
+  }
+  .feeling-card > p {
+    font-size: 15px;
+  }
+  .feelings-contact {
+    gap: 24px;
+    margin-top: 8px;
+    padding: 40px;
+    border-radius: 8px;
+  }
+  .feelings-contact > p {
+    font-size: 20px;
+  }
+  .feelings .feelings-contact-button {
+    min-height: 48px;
+    padding: 20px 24px;
+    font-size: 12px;
+  }
+}

@@ -8,6 +8,7 @@ import { OceanPromo } from "./components/ocean-promo";
 import { About } from "./components/about";
 import { Pricing } from "./components/pricing";
 import { Faq } from "./components/faq";
+import { Footer } from "./components/footer";
 import { CloseIcon, CopyButton } from "./components/ui";
 import "@fontsource-variable/golos-text";
 import "@fontsource/cormorant-garamond/cyrillic-400.css";
@@ -75,7 +76,9 @@ function App() {
         <About />
         <Pricing book={book} />
         <Faq />
+        <span id="footer-trigger" aria-hidden="true" />
       </main>
+      <Footer />
       <dialog
         ref={dialog}
         className="dialog"

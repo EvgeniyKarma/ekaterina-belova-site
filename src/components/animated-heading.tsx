@@ -12,15 +12,18 @@ export function AnimatedHeading({
   className,
   lines,
   fontWeight = 400,
+  enabled = true,
 }: {
   id: string;
   className: string;
   lines: string[];
   fontWeight?: number;
+  enabled?: boolean;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const [revealed, setRevealed] = useState(false);
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     let entered = false;
     let fontReady = false;
@@ -49,7 +52,7 @@ export function AnimatedHeading({
       active = false;
       observer.disconnect();
     };
-  }, [fontWeight, lines.join(" ")]);
+  }, [fontWeight, lines.join(" "), enabled]);
   let order = 0;
   return (
     <h2

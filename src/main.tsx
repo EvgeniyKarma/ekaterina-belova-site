@@ -7,6 +7,7 @@ import { Feelings } from "./components/feelings";
 import { OceanPromo } from "./components/ocean-promo";
 import { About } from "./components/about";
 import { Pricing } from "./components/pricing";
+import { Faq } from "./components/faq";
 import { CloseIcon, CopyButton } from "./components/ui";
 import "@fontsource-variable/golos-text";
 import "@fontsource/cormorant-garamond/cyrillic-400.css";
@@ -73,6 +74,7 @@ function App() {
         <OceanPromo />
         <About />
         <Pricing book={book} />
+        <Faq />
       </main>
       <dialog
         ref={dialog}
